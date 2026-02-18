@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini LMS — Assignments</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #1a1a1a;
+      --white: #fffef9;
+      --gray: #f5f4ef;
+      --border: 2.5px solid #1a1a1a;
+      --shadow: 4px 4px 0px #1a1a1a;
+      --shadow-lg: 6px 6px 0px #1a1a1a;
+      --font: 'Caveat', cursive;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--white);
+      min-height: 100vh;
+      background-image: radial-gradient(circle, #d0cfc9 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    nav {
+      background: var(--black);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--border);
+    }
+
+    .nav-logo { color: var(--white); font-size: 26px; font-weight: 700; }
+
+    .nav-links { display: flex; gap: 16px; align-items: center; }
+
+    .nav-links a {
+      color: var(--white);
+      font-size: 18px;
+      text-decoration: none;
+      padding: 6px 14px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      transition: border 0.15s, background 0.15s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      border: 2px solid var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .nav-links button {
+      font-family: var(--font);
+      font-size: 17px;
+      color: var(--black);
+      background: var(--white);
+      border: 2px solid var(--white);
+      border-radius: 6px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    h1 { font-size: 40px; font-weight: 700; margin-bottom: 32px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .panel h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #ccc;
+    }
+
+    .field { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 14px;
+      font-family: var(--font);
+      font-size: 17px;
+      border: var(--border);
+      border-radius: 8px;
+      background: var(--gray);
+      color: var(--black);
+      outline: none;
+      transition: box-shadow 0.15s, background 0.15s;
+      resize: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 18px;
+      font-weight: 700;
+      background: var(--black);
+      color: var(--white);
+      border: var(--border);
+      border-radius: 8px;
+      padding: 11px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, box-shadow 0.1s;
+      margin-top: 4px;
+    }
+
+    .btn:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
+    .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--black); }
+
+    /* Assignment list */
+    .assignment-item {
+      border: var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: var(--gray);
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: fadeUp 0.3s ease both;
+      cursor: pointer;
+    }
+
+    .assignment-item:hover {
+      transform: translate(-2px,-2px);
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+
+    .assignment-item.selected {
+      background: var(--black);
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .assignment-item.selected .due { color: #ccc; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .assignment-item h4 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+    .assignment-item p  { font-size: 15px; color: #666; margin-bottom: 6px; }
+    .due { font-size: 14px; color: #888; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #aaa;
+      font-size: 19px;
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+    }
+
+    .selected-label {
+      font-size: 15px;
+      color: #777;
+      margin-bottom: 10px;
+      min-height: 20px;
+    }
+
+    .selected-label span {
+      font-weight: 700;
+      color: var(--black);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 17px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">📚 Mini LMS</div>
+    <div class="nav-links">
+      <a href="courses.html">Courses</a>
+      <a href="assignments.html" class="active">Assignments</a>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main>
+    <h1>Assignments 📝</h1>
+
+    <div class="two-col">
+
+      <!-- LEFT: Assignment List -->
+      <div class="panel">
+        <h2>All Assignments</h2>
+        <div id="assignmentList">
+          <div class="empty-state">Loading... 🔄</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Submit -->
+      <div class="panel">
+        <h2>Submit Assignment</h2>
+        <p class="selected-label">Selected: <span id="selectedLabel">none</span></p>
+
+        <div class="field">
+          <label>Your Answer</label>
+          <textarea id="submissionContent" rows="6" placeholder="Write your answer here..."></textarea>
+        </div>
+
+        <button class="btn" onclick="submitAssignment()">Submit →</button>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = 'http://127.0.0.1:8000';
+    const token = localStorage.getItem('access');
+    if (!token) window.location.href = 'index.html';
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`
+    };
+
+    let selectedAssignment = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function selectAssignment(id, title) {
+      selectedAssignment = id;
+      document.getElementById('selectedLabel').textContent = title;
+
+      document.querySelectorAll('.assignment-item').forEach(el => {
+        el.classList.toggle('selected', el.dataset.id == id);
+      });
+    }
+
+    async function loadAssignments() {
+      try {
+        const res = await fetch(`${API}/api/courses/assignments/`, { headers });
+        const data = await res.json();
+        const list = document.getElementById('assignmentList');
+
+        if (!data.length) {
+          list.innerHTML = '<div class="empty-state">No assignments yet 😴</div>';
+          return;
+        }
+
+        list.innerHTML = data.map((a, i) => `
+          <div class="assignment-item" data-id="${a.id}" style="animation-delay:${i * 0.06}s"
+               onclick="selectAssignment(${a.id}, '${a.title.replace(/'/g, "\\'")}')">
+            <h4>${a.title}</h4>
+            <p>${a.description}</p>
+            <div class="due">📅 Due: ${a.due_date}</div>
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('assignmentList').innerHTML =
+          '<div class="empty-state">Could not load assignments 😬</div>';
+      }
+    }
+
+    async function submitAssignment() {
+      const content = document.getElementById('submissionContent').value.trim();
+
+      if (!selectedAssignment) { showToast('Select an assignment first! 👈'); return; }
+      if (!content) { showToast('Write something first! ✏️'); return; }
+
+      const res = await fetch(`${API}/api/courses/submissions/`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ assignment: selectedAssignment, content })
+      });
+
+      if (res.ok) {
+        document.getElementById('submissionContent').value = '';
+        showToast('Submitted successfully! 🎉');
+      } else {
+        const err = await res.json();
+        showToast('Submission failed 😬');
+      }
+    }
+
+    function logout() {
+      localStorage.clear();
+      window.location.href = 'index.html';
+    }
+
+    loadAssignments();
+  </script>
+</body>
+</html>

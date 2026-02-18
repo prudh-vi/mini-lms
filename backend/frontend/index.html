@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini LMS — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Virgil&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #1a1a1a;
+      --white: #fffef9;
+      --gray: #f5f4ef;
+      --border: 2.5px solid #1a1a1a;
+      --shadow: 4px 4px 0px #1a1a1a;
+      --shadow-lg: 6px 6px 0px #1a1a1a;
+      --font: 'Caveat', cursive;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image:
+        radial-gradient(circle, #d0cfc9 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 44px 48px;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92) translateY(12px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .badge {
+      position: absolute;
+      top: -18px;
+      left: 24px;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 32px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: var(--font);
+      font-size: 18px;
+      border: var(--border);
+      border-radius: 8px;
+      background: var(--gray);
+      color: var(--black);
+      outline: none;
+      transition: box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus {
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      font-family: var(--font);
+      font-size: 20px;
+      font-weight: 700;
+      background: var(--black);
+      color: var(--white);
+      border: var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .error {
+      background: #fff0f0;
+      border: 2px solid #e00;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 16px;
+      color: #c00;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 17px;
+      color: #666;
+    }
+
+    .footer-link a {
+      color: var(--black);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .doodle {
+      position: fixed;
+      font-size: 28px;
+      opacity: 0.18;
+      pointer-events: none;
+      user-select: none;
+    }
+    .doodle:nth-child(1) { top: 8%; left: 6%; transform: rotate(-12deg); }
+    .doodle:nth-child(2) { top: 15%; right: 8%; transform: rotate(8deg); }
+    .doodle:nth-child(3) { bottom: 12%; left: 10%; transform: rotate(6deg); }
+    .doodle:nth-child(4) { bottom: 18%; right: 6%; transform: rotate(-9deg); }
+  </style>
+</head>
+<body>
+
+  <span class="doodle">📚</span>
+  <span class="doodle">✏️</span>
+  <span class="doodle">🎓</span>
+  <span class="doodle">📝</span>
+
+  <div class="card">
+    <span class="badge">Mini LMS</span>
+    <h1>Welcome back!</h1>
+    <p class="subtitle">Sign in to continue learning</p>
+
+    <div class="error" id="error">Wrong username or password!</div>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="your username..." />
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="••••••••" />
+    </div>
+
+    <button class="btn" onclick="handleLogin()">Login →</button>
+
+    <div class="footer-link">
+      No account? <a href="register.html">Register here</a>
+    </div>
+  </div>
+
+  <script>
+    async function handleLogin() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const error = document.getElementById('error');
+      error.style.display = 'none';
+
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/accounts/token/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem('access', data.access);
+          localStorage.setItem('refresh', data.refresh);
+          window.location.href = 'courses.html';
+        } else {
+          error.style.display = 'block';
+        }
+      } catch (e) {
+        error.textContent = 'Could not connect to server.';
+        error.style.display = 'block';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mini LMS — Register</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #1a1a1a;
+      --white: #fffef9;
+      --gray: #f5f4ef;
+      --border: 2.5px solid #1a1a1a;
+      --shadow: 4px 4px 0px #1a1a1a;
+      --shadow-lg: 6px 6px 0px #1a1a1a;
+      --font: 'Caveat', cursive;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: radial-gradient(circle, #d0cfc9 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 44px 48px;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92) translateY(12px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .badge {
+      position: absolute;
+      top: -18px;
+      left: 24px;
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 28px;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      font-family: var(--font);
+      font-size: 18px;
+      border: var(--border);
+      border-radius: 8px;
+      background: var(--gray);
+      color: var(--black);
+      outline: none;
+      transition: box-shadow 0.15s, background 0.15s;
+    }
+
+    input:focus, select:focus {
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      font-family: var(--font);
+      font-size: 20px;
+      font-weight: 700;
+      background: var(--black);
+      color: var(--white);
+      border: var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
+    .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--black); }
+
+    .error {
+      background: #fff0f0;
+      border: 2px solid #e00;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 16px;
+      color: #c00;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .success {
+      background: #f0fff4;
+      border: 2px solid #0a0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 16px;
+      color: #060;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 17px;
+      color: #666;
+    }
+
+    .footer-link a {
+      color: var(--black);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .doodle {
+      position: fixed;
+      font-size: 28px;
+      opacity: 0.18;
+      pointer-events: none;
+      user-select: none;
+    }
+    .doodle:nth-child(1) { top: 8%; left: 6%; transform: rotate(-12deg); }
+    .doodle:nth-child(2) { top: 15%; right: 8%; transform: rotate(8deg); }
+    .doodle:nth-child(3) { bottom: 12%; left: 10%; transform: rotate(6deg); }
+    .doodle:nth-child(4) { bottom: 18%; right: 6%; transform: rotate(-9deg); }
+  </style>
+</head>
+<body>
+
+  <span class="doodle">📚</span>
+  <span class="doodle">✏️</span>
+  <span class="doodle">🎓</span>
+  <span class="doodle">📝</span>
+
+  <div class="card">
+    <span class="badge">Mini LMS</span>
+    <h1>Create account</h1>
+    <p class="subtitle">Join and start learning today</p>
+
+    <div class="error" id="error"></div>
+    <div class="success" id="success"></div>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="choose a username..."/>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@email.com"/>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="••••••••"/>
+    </div>
+
+    <div class="field">
+      <label for="role">I am a...</label>
+      <select id="role">
+        <option value="student">Student 🎒</option>
+        <option value="instructor">Instructor 🧑‍🏫</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="handleRegister()">Register →</button>
+
+    <div class="footer-link">
+      Already have an account? <a href="index.html">Login here</a>
+    </div>
+  </div>
+
+  <script>
+    async function handleRegister() {
+      const username = document.getElementById('username').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const role     = document.getElementById('role').value;
+
+      const error   = document.getElementById('error');
+      const success = document.getElementById('success');
+      error.style.display = 'none';
+      success.style.display = 'none';
+
+      if (!username || !email || !password) {
+        error.textContent = 'Please fill in all fields!';
+        error.style.display = 'block';
+        return;
+      }
+
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/accounts/register/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, email, password, role })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          success.textContent = 'Account created! Redirecting to login... 🎉';
+          success.style.display = 'block';
+          setTimeout(() => window.location.href = 'index.html', 1500);
+        } else {
+          const msg = Object.values(data).flat().join(' ');
+          error.textContent = msg || 'Registration failed.';
+          error.style.display = 'block';
+        }
+      } catch (e) {
+        error.textContent = 'Could not connect to server.';
+        error.style.display = 'block';
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleRegister();
+    });
+  </script>
+</body>
+</html>
