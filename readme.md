@@ -47,7 +47,21 @@ No gradients. No glassmorphism. No AI slop. Just clean, functional design that f
 - ✅ Toast notifications for user feedback
 - ✅ Smooth animations and micro-interactions
 - ✅ No page reloads — everything is async
+---
 
+## 📸 Screenshots
+
+### Login Page
+Clean, minimal, hand-drawn aesthetic with JWT authentication.
+![Login Page](screenshots/login.png)
+
+### Courses Page
+Browse all courses + quick creation form at the top.
+![Courses Page](screenshots/course.png)
+
+### Assignments Page
+Two-column layout: assignment list on the left, submission form on the right.
+![Assignments Page](screenshots/assigment.png)
 ---
 
 ## 🛠 Tech Stack
@@ -223,19 +237,6 @@ mini_lms/backend/
 
 ---
 
-## 📸 Screenshots
-
-### Login Page
-Clean, minimal, hand-drawn aesthetic with JWT authentication.
-![Login Page](screenshots/login.png)
-
-### Courses Page
-Browse all courses + quick creation form at the top.
-![Courses Page](screenshots/course.png)
-
-### Assignments Page
-Two-column layout: assignment list on the left, submission form on the right.
-![Assignments Page](screenshots/assignment.png)
 
 ---
 
